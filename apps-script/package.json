@@ -1,0 +1,8 @@
+{
+  "name": "inventario-apps-script",
+  "private": true,
+  "description": "Backend (Google Apps Script) del inventario de equipos",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\""
+  }
+}
