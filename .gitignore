@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# clasp: credenciales y configuración local (nunca subir)
+.clasprc.json
+apps-script/.clasp.json
+
+# Documentación interna (arquitectura, seguridad, decisiones): solo local, no se sube
+docs/
+
+# Datos reales y respaldos
+*.csv
+!**/fixtures/*.csv
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Claude Code (configuración local)
+.claude/settings.local.json
