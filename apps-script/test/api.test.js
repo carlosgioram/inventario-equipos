@@ -145,6 +145,33 @@ test('importar por la API escribe solo si todo es válido', () => {
   assert.equal(ctx.estado.modelos.length, 1);
 });
 
+test('importar con solo_validar revisa pero no escribe; sin la opción sí escribe', () => {
+  const ctx = montar();
+  const token = entrar(ctx);
+  const filas = { modelos: [MODELO_FLUKE], equipos: [{ numero_serie: 'A1', codigo_barras: MODELO_FLUKE.codigo_barras }] };
+
+  const prueba = ctx.api.manejar('POST', { action: 'importar', token, filas, solo_validar: true });
+  assert.deepEqual(prueba.data, { modelos: 1, equipos: 1 });
+  assert.equal(ctx.estado.modelos.length, 0);
+  assert.equal(ctx.estado.equipos.length, 0);
+
+  // con errores, solo_validar también los reporta
+  const mala = ctx.api.manejar('POST', { action: 'importar', token, solo_validar: true, filas: { modelos: [{ ...MODELO_FLUKE, tipo: 'Cohete' }] } });
+  assert.equal(mala.error.codigo, 'IMPORTACION_INVALIDA');
+
+  const real = ctx.api.manejar('POST', { action: 'importar', token, filas });
+  assert.equal(real.ok, true);
+  assert.equal(ctx.estado.modelos.length, 1);
+  assert.equal(ctx.estado.equipos.length, 1);
+});
+
+test('solo_validar solo vale si es exactamente true', () => {
+  const ctx = montar();
+  const token = entrar(ctx);
+  ctx.api.manejar('POST', { action: 'importar', token, filas: { modelos: [MODELO_FLUKE] }, solo_validar: 'true' });
+  assert.equal(ctx.estado.modelos.length, 1);
+});
+
 test('un error inesperado no filtra detalles al usuario', () => {
   const estado = estadoVacio();
   const repo = { leer: () => { throw new Error('secreto interno: tabla X'); }, aplicar: () => {} };

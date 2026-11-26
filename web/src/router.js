@@ -8,6 +8,7 @@ import Inventario from './views/Inventario.vue'
 import Buscar from './views/Buscar.vue'
 import ModeloDetalle from './views/ModeloDetalle.vue'
 import EditarModelo from './views/EditarModelo.vue'
+import Respaldo from './views/Respaldo.vue'
 
 export const rutas = [
   { path: '/entrar', name: 'entrar', component: Entrar },
@@ -19,6 +20,7 @@ export const rutas = [
   { path: '/buscar', name: 'buscar', component: Buscar, meta: { privada: true } },
   { path: '/inventario/:codigo', name: 'modelo-detalle', component: ModeloDetalle, meta: { privada: true }, props: true },
   { path: '/inventario/:codigo/editar', name: 'modelo-editar', component: EditarModelo, meta: { privada: true }, props: true },
+  { path: '/respaldo', name: 'respaldo', component: Respaldo, meta: { privada: true } },
   { path: '/:resto(.*)*', redirect: '/' },
 ]
 

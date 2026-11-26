@@ -113,3 +113,10 @@ a.tarjeta.enlace:focus-visible { outline: 4px solid #ffb300; outline-offset: 2px
   border-radius: 1rem 1rem 0 0;
 }
 .confirmar h2 { margin-top: 0; }
+
+/* ---- Paso 5: respaldo ---- */
+.solo-lector { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); }
+label[for='archivo-copia']:has(+ .solo-lector:focus-visible) { outline: 4px solid #ffb300; outline-offset: 2px; }
+label.boton { margin-bottom: 0; cursor: pointer; }
+.problemas { padding-left: 1.2rem; }
+.problemas li { margin: 0.5rem 0; }

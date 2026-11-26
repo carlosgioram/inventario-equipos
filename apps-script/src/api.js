@@ -39,7 +39,12 @@ function crearApi(d) {
     eliminarEquipo: function (e, p) { return R.eliminarEquipo(e, p.numero_serie); },
     marcarVendidos: function (e, p) { return R.marcarVendidos(e, p.series); },
     exportar: function (e) { return R.exportar(e); },
-    importar: function (e, p, hoy) { return R.importar(e, p.filas, hoy); }
+    // Con solo_validar: true revisa todo y devuelve los conteos, pero no escribe nada.
+    importar: function (e, p, hoy) {
+      var r = R.importar(e, p.filas, hoy);
+      if (r.ok && p.solo_validar === true) { r.cambios = []; }
+      return r;
+    }
   };
 
   function tiene(tabla, nombre) {
