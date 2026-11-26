@@ -24,6 +24,7 @@ function crearApi(d) {
 
   // GET: solo lecturas.
   var LECTURAS = {
+    config: function (estado) { return { ok: true, data: { tipos: estado.config.tipos.slice() } }; },
     modelos: function (estado) { return R.resumenModelos(estado); },
     modelo: function (estado, p) { return R.detalleModelo(estado, p.codigo); },
     buscar: function (estado, p) { return R.buscar(estado, p.q); }

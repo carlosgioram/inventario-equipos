@@ -20,4 +20,4 @@ docs/
 Thumbs.db
 
 # Claude Code (configuración local)
-.claude/settings.local.json
+.claude/

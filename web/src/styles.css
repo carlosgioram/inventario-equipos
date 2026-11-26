@@ -1,0 +1,87 @@
+/* Pensado para uso con una mano, en el teléfono: letra grande, botones altos, alto contraste. */
+:root {
+  --texto: #111111;
+  --fondo: #ffffff;
+  --fondo-suave: #f1f3f6;
+  --borde: #5b6573;
+  --primario: #0b3d91;
+  --primario-texto: #ffffff;
+  --ok: #0a5c26;
+  --ok-fondo: #e3f5e8;
+  --error: #a4001b;
+  --error-fondo: #fde8eb;
+  --aviso-fondo: #fff4cc;
+  font-size: 20px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--texto);
+  background: var(--fondo);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.pantalla { max-width: 36rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+
+h1 { font-size: 1.5rem; margin: 0.5rem 0 1rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+
+.barra {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.75rem 1rem; background: var(--primario); color: var(--primario-texto);
+}
+.barra strong { font-size: 1.15rem; }
+
+label { display: block; font-weight: 700; margin: 1rem 0 0.35rem; }
+.ayuda { font-weight: 400; color: #333; font-size: 0.9rem; display: block; }
+
+input, select {
+  width: 100%; min-height: 3.5rem; padding: 0.5rem 0.9rem;
+  font-size: 1.1rem; color: var(--texto); background: var(--fondo);
+  border: 2px solid var(--borde); border-radius: 0.6rem;
+}
+input:focus, select:focus, button:focus-visible, a.boton:focus-visible {
+  outline: 4px solid #ffb300; outline-offset: 2px;
+}
+input[aria-invalid='true'], select[aria-invalid='true'] { border-color: var(--error); border-width: 3px; }
+
+.boton {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  width: 100%; min-height: 3.75rem; margin-top: 1rem; padding: 0.6rem 1rem;
+  font-size: 1.15rem; font-weight: 700; text-align: center; text-decoration: none;
+  color: var(--primario-texto); background: var(--primario);
+  border: 2px solid var(--primario); border-radius: 0.8rem; cursor: pointer;
+}
+.boton:disabled { opacity: 0.55; cursor: not-allowed; }
+.boton.secundario { color: var(--primario); background: var(--fondo); }
+.boton.barra-boton { width: auto; min-height: 3.5rem; margin: 0; background: transparent; color: var(--primario-texto); border-color: var(--primario-texto); }
+.boton.enorme { min-height: 6rem; font-size: 1.5rem; }
+
+.mensaje {
+  margin: 1rem 0; padding: 0.9rem 1rem; border-radius: 0.6rem;
+  border: 2px solid; font-weight: 600;
+}
+.mensaje.error { color: var(--error); background: var(--error-fondo); border-color: var(--error); }
+.mensaje.ok { color: var(--ok); background: var(--ok-fondo); border-color: var(--ok); }
+.mensaje.aviso { background: var(--aviso-fondo); border-color: #8a6d00; }
+
+.tarjeta { background: var(--fondo-suave); border-radius: 0.8rem; padding: 1rem; margin: 1rem 0; }
+.tarjeta .nombre { font-size: 1.3rem; font-weight: 800; }
+.tarjeta .detalle { color: #222; }
+
+.camara { position: relative; margin-top: 1rem; border-radius: 0.8rem; overflow: hidden; background: #000; }
+.camara video { display: block; width: 100%; max-height: 55vh; object-fit: cover; }
+.camara .marco {
+  position: absolute; inset: 20% 10%; border: 4px solid #ffb300; border-radius: 0.8rem;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35); pointer-events: none;
+}
+
+.opcional { margin-top: 1rem; }
+.opcional summary { min-height: 3rem; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+
+.casilla { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; margin: 0.75rem 0; }
+.casilla input { width: 1.8rem; height: 1.8rem; min-height: 0; }

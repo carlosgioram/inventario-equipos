@@ -157,6 +157,14 @@ test('un error inesperado no filtra detalles al usuario', () => {
   void estado;
 });
 
+test('config devuelve los tipos de equipo de la hoja Config', () => {
+  const ctx = montar();
+  const token = entrar(ctx);
+  const r = ctx.api.manejar('GET', { action: 'config', token });
+  assert.deepEqual(r.data.tipos, ['Termómetro', 'Láser', 'Balanza', 'Otro']);
+  assert.equal(ctx.api.manejar('GET', { action: 'config' }).error.codigo, 'TOKEN_INVALIDO');
+});
+
 test('la respuesta de éxito y error siempre tiene la forma acordada', () => {
   const ctx = montar();
   const token = entrar(ctx);
