@@ -4,6 +4,10 @@ import Inicio from './views/Inicio.vue'
 import Escanear from './views/Escanear.vue'
 import NuevoModelo from './views/NuevoModelo.vue'
 import NuevoEquipo from './views/NuevoEquipo.vue'
+import Inventario from './views/Inventario.vue'
+import Buscar from './views/Buscar.vue'
+import ModeloDetalle from './views/ModeloDetalle.vue'
+import EditarModelo from './views/EditarModelo.vue'
 
 export const rutas = [
   { path: '/entrar', name: 'entrar', component: Entrar },
@@ -11,6 +15,10 @@ export const rutas = [
   { path: '/escanear', name: 'escanear', component: Escanear, meta: { privada: true } },
   { path: '/modelo/nuevo/:codigo', name: 'modelo-nuevo', component: NuevoModelo, meta: { privada: true }, props: true },
   { path: '/equipo/nuevo/:codigo', name: 'equipo-nuevo', component: NuevoEquipo, meta: { privada: true }, props: true },
+  { path: '/inventario', name: 'inventario', component: Inventario, meta: { privada: true } },
+  { path: '/buscar', name: 'buscar', component: Buscar, meta: { privada: true } },
+  { path: '/inventario/:codigo', name: 'modelo-detalle', component: ModeloDetalle, meta: { privada: true }, props: true },
+  { path: '/inventario/:codigo/editar', name: 'modelo-editar', component: EditarModelo, meta: { privada: true }, props: true },
   { path: '/:resto(.*)*', redirect: '/' },
 ]
 
