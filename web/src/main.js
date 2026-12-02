@@ -10,3 +10,8 @@ const router = crearRouter(sesion)
 hooks.alVencer = () => router.push({ name: 'entrar', query: { vencida: '1' } })
 
 createApp(App).use(router).mount('#app')
+
+// Permite instalar la app en el teléfono (el service worker no guarda nada en caché).
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {})
+}
