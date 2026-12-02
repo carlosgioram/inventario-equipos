@@ -130,7 +130,7 @@ async function confirmar() {
     <Mensaje v-if="ok" tipo="ok">{{ ok }}</Mensaje>
     <Mensaje v-if="error" tipo="error">{{ error }}</Mensaje>
 
-    <router-link class="boton" :to="{ name: 'equipo-nuevo', params: { codigo } }">Agregar equipo</router-link>
+    <router-link class="boton" :to="{ name: 'equipo-nuevo', params: { codigo } }">Agregar series</router-link>
 
     <h2>Equipos</h2>
     <Mensaje v-if="equipos.length === 0" tipo="aviso">Este modelo todavía no tiene equipos.</Mensaje>

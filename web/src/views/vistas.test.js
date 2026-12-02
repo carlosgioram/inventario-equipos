@@ -29,11 +29,13 @@ async function montar(componente, props, ruta = '/') {
   return { w, router }
 }
 
+const boton = (w, texto) => w.findAll('button, a').find((b) => b.text().includes(texto))
+
 beforeEach(() => {
   vi.clearAllMocks()
 })
 
-describe('Agregar equipo', () => {
+describe('Agregar series', () => {
   beforeEach(() => {
     api.leer.mockResolvedValue({ ok: true, data: { modelo: FLUKE, equipos: [] } })
   })
@@ -58,6 +60,56 @@ describe('Agregar equipo', () => {
     })
     expect(w.text()).toContain('Guardado: Termómetro Fluke 62 MAX, serie 5CD123')
     expect(w.find('input').element.value).toBe('') // listo para la siguiente serie
+  })
+
+  it('usa los textos de "series" y no el confuso "equipo"', async () => {
+    const { w } = await montar(NuevoEquipo, { codigo: FLUKE.codigo_barras })
+    expect(w.find('h1').text()).toBe('Agregar series')
+    expect(boton(w, 'Guardar serie')).toBeDefined()
+    expect(boton(w, 'Escanear otro modelo')).toBeDefined()
+    expect(w.text()).not.toContain('Guardar equipo')
+  })
+
+  it('el precio de compra es un campo visible, no un desplegable escondido', async () => {
+    const { w } = await montar(NuevoEquipo, { codigo: FLUKE.codigo_barras })
+    expect(w.find('details').exists()).toBe(false)
+    const etiquetas = w.findAll('label').map((l) => l.text())
+    expect(etiquetas.some((t) => t.includes('Precio de compra (opcional)'))).toBe(true)
+    expect(w.findAll('input')[1].isVisible()).toBe(true)
+  })
+
+  it('envía el precio de compra y lo conserva para la siguiente serie del lote', async () => {
+    api.escribir.mockResolvedValue({ ok: true, data: { numero_serie: 'A1' } })
+    const { w } = await montar(NuevoEquipo, { codigo: FLUKE.codigo_barras })
+    const [serie, compra] = w.findAll('input')
+    await compra.setValue('1,800.50')
+
+    await serie.setValue('A1')
+    await w.find('form').trigger('submit')
+    await flushPromises()
+    expect(api.escribir).toHaveBeenLastCalledWith('crearEquipo', {
+      numero_serie: 'A1', codigo_barras: FLUKE.codigo_barras, precio_compra: 1800.5,
+    })
+    expect(w.findAll('input')[0].element.value).toBe('') // la serie se limpia
+    expect(w.findAll('input')[1].element.value).toBe('1,800.50') // el precio se queda
+
+    await w.findAll('input')[0].setValue('A2')
+    await w.find('form').trigger('submit')
+    await flushPromises()
+    expect(api.escribir).toHaveBeenLastCalledWith('crearEquipo', {
+      numero_serie: 'A2', codigo_barras: FLUKE.codigo_barras, precio_compra: 1800.5,
+    })
+  })
+
+  it('un precio de compra inválido avisa y no guarda', async () => {
+    const { w } = await montar(NuevoEquipo, { codigo: FLUKE.codigo_barras })
+    const [serie, compra] = w.findAll('input')
+    await serie.setValue('A1')
+    await compra.setValue('mucho')
+    await w.find('form').trigger('submit')
+    await flushPromises()
+    expect(api.escribir).not.toHaveBeenCalled()
+    expect(w.text()).toContain('Escribe un precio válido')
   })
 
   it('una serie repetida se muestra junto al campo', async () => {

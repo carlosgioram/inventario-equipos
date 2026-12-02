@@ -63,8 +63,7 @@ async function guardar() {
   }
 
   guardado.value = `Guardado: ${nombreModelo(modelo.value)}, serie ${r.data.numero_serie}`
-  serie.value = ''
-  compra.value = ''
+  serie.value = '' // el precio de compra se conserva: suele ser el mismo para todo el lote
   await cargarModelo() // actualiza el conteo
   await nextTick()
   document.getElementById('campo-serie')?.querySelector('input')?.focus()
@@ -72,7 +71,7 @@ async function guardar() {
 </script>
 
 <template>
-  <h1>Agregar equipo</h1>
+  <h1>Agregar series</h1>
   <p v-if="cargando">Cargando…</p>
 
   <template v-else-if="modelo">
@@ -95,19 +94,22 @@ async function guardar() {
         />
       </div>
 
-      <details class="opcional">
-        <summary>Precio de compra (opcional)</summary>
-        <Campo v-model="compra" etiqueta="Precio de compra (pesos)" modo-entrada="decimal" :error="errores.compra" />
-      </details>
+      <Campo
+        v-model="compra"
+        etiqueta="Precio de compra (opcional)"
+        ayuda="Si lo llenas, se usa para todas las series que agregues ahora"
+        modo-entrada="decimal"
+        :error="errores.compra"
+      />
 
       <Mensaje v-if="errorGeneral" tipo="error">{{ errorGeneral }}</Mensaje>
 
       <button class="boton" type="submit" :disabled="guardando">
-        {{ guardando ? 'Guardando…' : 'Guardar equipo' }}
+        {{ guardando ? 'Guardando…' : 'Guardar serie' }}
       </button>
     </form>
 
-    <router-link class="boton secundario" :to="{ name: 'escanear' }">Escanear otro equipo</router-link>
+    <router-link class="boton secundario" :to="{ name: 'escanear' }">Escanear otro modelo</router-link>
     <router-link class="boton secundario" :to="{ name: 'inicio' }">Terminar</router-link>
   </template>
 
